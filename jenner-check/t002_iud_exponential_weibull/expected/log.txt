@@ -1,0 +1,220 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /****************************************************************************************
+4          Lecture: Fitting a parametric model to one group
+5          Data example from Collett - Table 1.1
+6
+7          Data from 18 women aged between 18-35 years, who had experienced two previous pregnancies.
+8          Measurements were made on the number of weeks from commencement of use of a particular
+9          intrauterine device (IUD), until discontinuation due to menstrual bleeding problems.
+10
+11         weeks: weeks from starting use to discontinuation
+12         delta: 1 = discontinuation due to mentrual bleeding problems
+13                0 = censoring (due to other reasons for discontinuation of lost to follow-up)
+14         ****************************************************************************************/
+15
+16         options formdlim='-';
+NOTE: Option FORMDLIM changed to -.
+17
+18         /***************************************************************************************
+19         Input data
+20         ****************************************************************************************/
+21         data iud;
+22            input weeks delta;
+23            datalines;
+42         ;
+43         run;
+
+NOTE: The data set WORK.IUD has 18 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+44
+45
+46         /***************************************************************************************
+47         KM curve and cumulative hazard plot
+48         ****************************************************************************************/
+49         ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+50         PROC LIFETEST DATA=iud METHOD=KM PLOTS=(S(atrisk) logsurv loglogs H(cl));
+51           TIME weeks*delta(0);
+52           ODS OUTPUT SurvivalPlot=S_KM;
+53         RUN;
+NOTE: PROCEDURE LIFETEST used (Total process time):
+      real time           0.37 seconds
+      cpu time            0.36 seconds
+      
+
+54         ods graphics off;
+NOTE: ODS Graphics is OFF.
+55
+56         /***************************************************************************************
+57         Simple summary stats
+58         ****************************************************************************************/
+59         proc means data=iud n nmiss sum mean;
+60            class delta;
+61            var weeks;
+62            run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+63
+64
+65         /***************************************************************************************
+66         Fit exponential model
+67         ****************************************************************************************/
+68         ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+69         PROC LIFEREG DATA=iud ;
+70           MODEL weeks*delta(0)= / DISTRIBUTION=exponential ;
+71         RUN;
+NOTE: PROCEDURE LIFEREG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+72         ods graphics off;
+NOTE: ODS Graphics is OFF.
+73
+74
+75         /***************************************************************************************
+76         Fit Weibull model
+77         ****************************************************************************************/
+78         ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+79         PROC LIFEREG DATA=iud ;
+80           MODEL weeks*delta(0)= / DISTRIBUTION=Weibull ;
+81         RUN;
+NOTE: PROCEDURE LIFEREG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+82         ods graphics off;
+NOTE: ODS Graphics is OFF.
+83
+84
+85         /***************************************************************************************
+86         Plot the estimated survival curves on top of the KM curves
+87         ****************************************************************************************/
+88         * generate curve 'data' for fitted exponential and weibull models;
+89         %let lambda_e = 0.0086;
+90         %let lambda_g = 0.000454;
+91         %let gamma_g = 1.676;
+92         data exp;
+93            do weeks = 1 to 110 ;
+94               survival = exp(-&lambda_e * weeks);
+95               Estimate = 'Exponential';
+96               output;
+97            end;
+98            run;
+
+NOTE: The data set WORK.EXP has 110 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+99         data weib;
+100           do weeks = 1 to 110 ;
+101              survival = exp(-&lambda_g * ( weeks )**&gamma_g );
+102              Estimate = 'Weibull';
+103              output;
+104           end;
+105           run;
+
+NOTE: The data set WORK.WEIB has 110 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+106
+107        data all;
+108           set S_KM (keep=time survival rename=(time=weeks))
+109               exp (keep=weeks survival estimate)
+110               weib (keep=weeks survival estimate)
+111        ;
+112           if Estimate = "" then Estimate="KM";
+113
+114           * calculate some transformations of survival;
+115           * log(-log(s));
+116           LLS = log(-log(survival));
+117           label LLS = "Log(-Log(S(t)))";
+118
+119           * log(t);
+120           logt = log(weeks);
+121           label logt = "Log(weeks)";
+122        run;
+NOTE: Invalid argument to function LOG(0) at line 116 column 10.
+NOTE: Invalid argument to function LOG(0) at line 120 column 11.
+weeks=0 Survival=1 Estimate=KM LLS=. logt=. _ERROR_=1 _N_=1
+NOTE: Mathematical operations could not be performed at the following
+      places. The results of the operations have been set to missing
+      values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1 at 116:10   1 at 120:11
+
+NOTE: There were 17 observations read from the data set WORK.S_KM.
+NOTE: There were 100 observations read from the data set WORK.EXP.
+NOTE: There were 100 observations read from the data set WORK.WEIB.
+NOTE: The data set WORK.ALL has 217 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+123
+124
+125        proc print data=all (obs=100);
+126        run;
+
+NOTE: There were 100 observations read from the data set WORK.ALL.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+127
+128        *Plotting the Survival Functions in PROC SGPLOT;
+129        ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+130        proc sgplot data=all ;
+131        title "Survival Curve Estimates";
+132        step x=weeks y=Survival /group=Estimate lineattrs=(thickness=2) legendlabel="Survival Curve Estimates";
+133        yaxis label="Survival Probability" labelattrs=(weight=bold size=14) values=(0 to 1 by 0.1);
+134        xaxis label="Time to IUD discontinuation (weeks)" labelattrs=(weight=bold size=14) values=(0 to 120 by 20);
+135        keylegend / titleattrs=(weight=bold) valueattrs=(weight=bold);
+136        run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.09 seconds
+      
+
+137        ods graphics off;
+NOTE: ODS Graphics is OFF.
+138
+139        *Plotting the Log(-Log(S)) function versus log(weeks) in PROC SGPLOT;
+140        ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+141        proc sgplot data=all (where=(weeks>10));
+142        title "Log(-Log(S)) Curve Estimates versus Log(weeks)";
+143        series x=logt y=LLS /group=Estimate lineattrs=(thickness=2) legendlabel="Log(-Log(S)) Curve Estimates";
+144        yaxis label="Log(-Log(S))" labelattrs=(weight=bold size=14) ;
+145        xaxis label="Log weeks" labelattrs=(weight=bold size=14) ;
+146        keylegend / titleattrs=(weight=bold) valueattrs=(weight=bold);
+147        run;
+NOTE: Listing image output written to ./ods_output/sgplot1.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.09 seconds
+      
+
+148        ods graphics off;
+NOTE: ODS Graphics is OFF.

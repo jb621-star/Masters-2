@@ -1,0 +1,1 @@
+{"bundle":"t002_iud_exponential_weibull","source_file":"04_iud.sas","source_blob_sha":"2ed3e1b9dde767eca3c7181739c09780beb474e7","source_commit":"8fa323909d20ac5a29939742a8746fd861668b21","notes":"Collett Table 1.1 IUD data (inline datalines); script copied unmodified; KM, exponential and Weibull LIFEREG, SGPLOT overlays."}

@@ -1,0 +1,312 @@
+                                      Number of patients by age group and surgery                                      1
+                                                                                13:30 Wednesday, December 16, 2026
+
+                                                   The FREQ Procedure
+
+                                                 Table of surg by agegp
+
+                                      surg(Nephrectomy performed)
+                                                agegp(Age at diagnosis (years))
+
+                                      Frequency|<60     |60-70   |>70     |  Total
+                                      ---------+--------+--------+--------+
+                                      No       |      3 |      3 |      1 |      7
+                                      ---------+--------+--------+--------+
+                                      Yes      |     16 |      9 |      4 |     29
+                                      ---------+--------+--------+--------+
+                                      Total          19       12        5       36
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                                                                                13:30 Wednesday, December 16, 2026     2
+
+                                                 The LIFETEST Procedure
+
+
+                                Summary of the Number of Censored and Uncensored Values            
+
+                     Stratum  Nephrectomy performed     Total    Failed  Censored  Percent Censored
+                    --------  ---------------------  --------  --------  --------  ----------------
+                           1  No                            7         7         0              0.00
+                           2  Yes                          29        25         4             13.79
+                       Total                               36        32         4             11.11
+
+                                                    Rank Statistics              
+
+                                       Nephrectomy performed  Log-Rank   Wilcoxon
+                                       ---------------------  --------  ---------
+                                       No                       4.5441   113.0000
+                                       Yes                     -4.5441  -113.0000
+
+                                     Covariance Matrix for the Log-Rank Statistics
+
+                                     Nephrectomy performed        No       Yes
+                                     ---------------------  --------  --------
+                                     No                       1.9727   -1.9727
+                                     Yes                     -1.9727    1.9727
+
+                                     Covariance Matrix for the Wilcoxon Statistics
+
+                                     Nephrectomy performed          No         Yes
+                                     ---------------------  ----------  ----------
+                                     No                      1710.7568  -1710.7568
+                                     Yes                    -1710.7568   1710.7568
+
+                                              Test of Equality over Strata          
+
+                                    Test       Chi-Square        DF  Pr > Chi-Square
+                                    ---------  ----------  --------  ---------------
+                                    Log-Rank      10.4671         1           0.0012
+                                    Wilcoxon       7.4639         1           0.0063
+                                    -2Log(LR)      7.8990         1           0.0049
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                                                                                13:30 Wednesday, December 16, 2026     3
+
+                                                  The MEANS Procedure
+
+                              N
+   Nephrectomy performed    Obs    Variable    Label                                                N             Sum
+   ------------------------------------------------------------------------------------------------------------------
+   No                         7    death       Death                                                7       7.0000000
+                                   months      Months from diagnosis to death or last follow-up     7      88.0000000
+
+   Yes                       29    death       Death                                               29      25.0000000
+                                   months      Months from diagnosis to death or last follow-up    29    1252.0000000
+   ------------------------------------------------------------------------------------------------------------------
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                                                                                13:30 Wednesday, December 16, 2026     4
+
+                                                 The LIFEREG Procedure
+                       Model Information
+                Data Set                  WORK.NEPH
+                Dependent Variable        Log(months)  Months from diagnosis to death or last follow-up
+                Censoring Variable        death
+                Censoring Value(s)        0
+                Number of Observations    36
+                Noncensored Values        32
+                Right Censored Values     4
+                Left Censored Values      0
+                Interval Censored Values  0
+                Number of Parameters      2
+                Name of Distribution      Exponential
+                Log Likelihood            -48.59745372
+
+                                         Number of Observations Read         36
+                                         Number of Observations Used         36
+
+                                               Fit Statistics
+                                         -2 Log Likelihood               97.195
+                                         AIC (smaller is better)        101.195
+                                         AICC (smaller is better)       101.559
+                                         BIC (smaller is better)        104.362
+
+                                         Fit Statistics (Unlogged Response)
+                                   -2 Log Likelihood                          295.121
+                                   Exponential AIC (smaller is better)        299.121
+                                   Exponential AICC (smaller is better)       299.485
+                                   Exponential BIC (smaller is better)        302.288
+
+                                                  Algorithm converged.
+
+                                              Type III Analysis of Effects
+                                        Effect  DF  Wald Chi-Square  Pr > ChiSq
+                                        surg     1          10.4478      0.0012
+
+                       Analysis of Maximum Likelihood Parameter Estimates
+                 Parameter      DF  Estimate  Std Error  95% Confidence Limits  Chi-Square  Pr > ChiSq
+                 -------------  --  --------  ---------  ---------------------  ----------  ----------
+                 Intercept       1    2.5314     0.3780     1.7906     3.2722     44.8568      <.0001
+                 surg            1    1.3822     0.4276     0.5441     2.2203     10.4478      0.0012
+                 Scale           0    1.0000     0.0000     1.0000     1.0000
+                 Weibull Shape   0    1.0000     0.0000     1.0000     1.0000
+
+                                                Lagrange Multiplier Statistics
+                                          Parameter  Chi-Square  Pr > ChiSq
+                                          Scale          4.5664      0.0326
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                                        Weibull model with covariate for surgery                                       5
+                                                                                13:30 Wednesday, December 16, 2026
+
+                                                 The LIFEREG Procedure
+                       Model Information
+                Data Set                  WORK.NEPH
+                Dependent Variable        Log(months)  Months from diagnosis to death or last follow-up
+                Censoring Variable        death
+                Censoring Value(s)        0
+                Number of Observations    36
+                Noncensored Values        32
+                Right Censored Values     4
+                Left Censored Values      0
+                Interval Censored Values  0
+                Number of Parameters      3
+                Name of Distribution      Weibull
+                Log Likelihood            -47.19196392
+
+                                         Number of Observations Read         36
+                                         Number of Observations Used         36
+
+                                               Fit Statistics
+                                         -2 Log Likelihood               94.384
+                                         AIC (smaller is better)        100.384
+                                         AICC (smaller is better)       101.134
+                                         BIC (smaller is better)        105.134
+
+                                           Fit Statistics (Unlogged Response)
+                                     -2 Log Likelihood                      292.310
+                                     Weibull AIC (smaller is better)        298.310
+                                     Weibull AICC (smaller is better)       299.060
+                                     Weibull BIC (smaller is better)        303.061
+
+                                                  Algorithm converged.
+
+                                              Type III Analysis of Effects
+                                        Effect  DF  Wald Chi-Square  Pr > ChiSq
+                                        surg     1          18.1152      <.0001
+
+                       Analysis of Maximum Likelihood Parameter Estimates
+                 Parameter      DF  Estimate  Std Error  95% Confidence Limits  Chi-Square  Pr > ChiSq
+                 -------------  --  --------  ---------  ---------------------  ----------  ----------
+                 Intercept       1    2.5538     0.2933     1.9790     3.1287     75.8232      <.0001
+                 surg            1    1.4134     0.3321     0.7625     2.0643     18.1152      <.0001
+                 Scale           1    0.7751     0.1116     0.5845     1.0278
+                 Weibull Shape   1    1.2902     0.1858     0.9729     1.7110
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                                   Weibull model with covariates for surgery and age                                   6
+                                                                                13:30 Wednesday, December 16, 2026
+
+                                                 The LIFEREG Procedure
+                       Model Information
+                Data Set                  WORK.NEPH
+                Dependent Variable        Log(months)  Months from diagnosis to death or last follow-up
+                Censoring Variable        death
+                Censoring Value(s)        0
+                Number of Observations    36
+                Noncensored Values        32
+                Right Censored Values     4
+                Left Censored Values      0
+                Interval Censored Values  0
+                Number of Parameters      5
+                Name of Distribution      Weibull
+                Log Likelihood            -43.87880967
+
+                                         Number of Observations Read         36
+                                         Number of Observations Used         36
+                                               Class Level Information
+                                         Name   Levels    Values
+                                         agegp       3    60-70 <60 >70
+
+                                               Fit Statistics
+                                         -2 Log Likelihood               87.758
+                                         AIC (smaller is better)         97.758
+                                         AICC (smaller is better)        99.758
+                                         BIC (smaller is better)        105.675
+
+                                           Fit Statistics (Unlogged Response)
+                                     -2 Log Likelihood                      285.684
+                                     Weibull AIC (smaller is better)        295.684
+                                     Weibull AICC (smaller is better)       297.684
+                                     Weibull BIC (smaller is better)        303.601
+
+                                                  Algorithm converged.
+
+                                              Type III Analysis of Effects
+                                        Effect  DF  Wald Chi-Square  Pr > ChiSq
+                                        surg     1          12.4306      0.0004
+                                        agegp    2           9.3731      0.0092
+
+                    Analysis of Maximum Likelihood Parameter Estimates
+              Parameter             DF  Estimate  Std Error  95% Confidence Limits  Chi-Square  Pr > ChiSq
+              -------------  -----  --  --------  ---------  ---------------------  ----------  ----------
+              Intercept              1    1.7153     0.3473     1.0346     2.3961     24.3892      <.0001
+              surg                   1    1.1701     0.3319     0.5196     1.8206     12.4306      0.0004
+              agegp          60-70   1    1.1131     0.4077     0.3141     1.9121      7.4560      0.0063
+              agegp          <60     1    1.1714     0.3955     0.3962     1.9466      8.7709      0.0031
+              agegp          >70     0    0.0000
+              Scale                  1    0.7090     0.1001     0.5376     0.9350
+              Weibull Shape          1    1.4104     0.1991     1.0695     1.8600
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                         Weibull model with covariates for surgery, age, and their interaction                         7
+                                                                                13:30 Wednesday, December 16, 2026
+
+                                                 The LIFEREG Procedure
+                       Model Information
+                Data Set                  WORK.NEPH
+                Dependent Variable        Log(months)  Months from diagnosis to death or last follow-up
+                Censoring Variable        death
+                Censoring Value(s)        0
+                Number of Observations    36
+                Noncensored Values        32
+                Right Censored Values     4
+                Left Censored Values      0
+                Interval Censored Values  0
+                Number of Parameters      7
+                Name of Distribution      Weibull
+                Log Likelihood            -41.53213256
+
+                                         Number of Observations Read         36
+                                         Number of Observations Used         36
+                                               Class Level Information
+                                         Name   Levels    Values
+                                         agegp       3    60-70 <60 >70
+
+                                               Fit Statistics
+                                         -2 Log Likelihood               83.064
+                                         AIC (smaller is better)         97.064
+                                         AICC (smaller is better)       101.064
+                                         BIC (smaller is better)        108.149
+
+                                           Fit Statistics (Unlogged Response)
+                                     -2 Log Likelihood                      280.990
+                                     Weibull AIC (smaller is better)        294.990
+                                     Weibull AICC (smaller is better)       298.990
+                                     Weibull BIC (smaller is better)        306.075
+
+                                                  Algorithm converged.
+
+                                            Type III Analysis of Effects
+                                      Effect      DF  Wald Chi-Square  Pr > ChiSq
+                                      surg         1          10.1143      0.0015
+                                      agegp        2           0.0322      0.9840
+                                      surg*agegp   2           4.2110      0.1218
+
+                    Analysis of Maximum Likelihood Parameter Estimates
+              Parameter             DF  Estimate  Std Error  95% Confidence Limits  Chi-Square  Pr > ChiSq
+              -------------  -----  --  --------  ---------  ---------------------  ----------  ----------
+              Intercept              1    2.4849     0.6436     1.2235     3.7463     14.9077      0.0001
+              surg                   1   -0.0658     0.7198    -1.4765     1.3449      0.0084      0.9271
+              agegp          60-70   1    0.1289     0.7432    -1.3278     1.5855      0.0301      0.8623
+              agegp          <60     1    0.0741     0.7437    -1.3836     1.5317      0.0099      0.9207
+              agegp          >70     0    0.0000
+              surg*agegp     60-70   1    1.5553     0.8457    -0.1023     3.2129      3.3820      0.0659
+              surg*agegp     <60     1    1.6334     0.8283     0.0100     3.2568      3.8888      0.0486
+              surg*agegp     >70     0    0.0000
+              Scale                  1    0.6436     0.0938     0.4837     0.8563
+              Weibull Shape          1    1.5538     0.2264     1.1678     2.0674
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                         Calculate likelihood ratio test statistics for comparing nested models                        8
+                                                                                13:30 Wednesday, December 16, 2026
+
+                    Obs    comp             base       new     pb    pn    lrchi    diffp      pval
+
+                     1     Mod1_vs_Mod2    94.384    87.758     2     4    6.626      2       0.036
+                     2     Mod2_vs_Mod3    87.758    83.064     4     6    4.694      2       0.096
+

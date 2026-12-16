@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-16T13:31:25.172214Z",
+  "_captured_run_id": "r_dc01d08e986d4988958fe58c83f041b7",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.NEPH has 36 observations and 4 variables.",
+    "NOTE: The data set WORK.TEST has 2 observations and 8 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
