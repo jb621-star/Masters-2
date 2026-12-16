@@ -1,0 +1,1 @@
+{"bundle":"t001_hypernephroma_weibull","source_file":"04_hypernephroma.sas","source_blob_sha":"459109f3c98c840144bf4bc08d4ca48281062935","source_commit":"8fa323909d20ac5a29939742a8746fd861668b21","notes":"Collett Table 3.6 hypernephroma data (inline datalines); script copied unmodified; LIFETEST, LIFEREG exponential/Weibull, LR table."}

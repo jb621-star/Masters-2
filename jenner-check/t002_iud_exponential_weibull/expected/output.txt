@@ -1,0 +1,267 @@
+                                                   The Jenner System            13:30 Wednesday, December 16, 2026     1
+
+                                                 The LIFETEST Procedure
+
+
+                                           Product-Limit Survival Estimates                              
+
+                 weeks            Survival   Failure  Survival Standard Error  Number Failed  Number Left
+              --------  --------  --------  --------  -----------------------  -------------  -----------
+                 0.000              1.0000         0                        0              0           18
+                10.000              0.9444    0.0556                   0.0540              1           17
+                13.000  *                .         .                        .              1           16
+                18.000  *                .         .                        .              1           15
+                19.000              0.8815    0.1185                   0.0790              2           14
+                23.000  *                .         .                        .              2           13
+                30.000              0.8137    0.1863                   0.0978              3           12
+                36.000              0.7459    0.2541                   0.1107              4           11
+                38.000  *                .         .                        .              4           10
+                54.000  *                .         .                        .              4            9
+                56.000  *                .         .                        .              4            8
+                59.000              0.6526    0.3474                   0.1303              5            7
+                75.000              0.5594    0.4406                   0.1412              6            6
+                93.000              0.4662    0.5338                   0.1452              7            5
+                97.000              0.3729    0.6271                   0.1430              8            4
+               104.000  *                .         .                        .              8            3
+               107.000              0.2486    0.7514                   0.1392              9            2
+               107.000  *                .         .                        .              9            1
+               107.000  *                .         .                        .              9            0
+
+                               NOTE: The marked survival times are censored observations.
+
+                                                   Quartile Estimates                        
+
+                                                                     95% Confidence Interval
+                               Percent  Point Estimate  Transform         [Lower       Upper)
+                           -----------  --------------  -----------  -----------  -----------
+                                    75         107.000  LOGLOG            93.000            .
+                                    50          93.000  LOGLOG            36.000            .
+                                    25          36.000  LOGLOG            10.000       93.000
+
+                                                    Mean  Standard Error
+                                                --------  --------------
+                                                  76.339           9.433
+
+                                Summary of the Number of Censored and Uncensored Values
+
+                                   Total    Failed  Censored  Percent Censored
+                                --------  --------  --------  ----------------
+                                      18         9         9             50.00
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                                                   The Jenner System            13:30 Wednesday, December 16, 2026     2
+
+                                                  The MEANS Procedure
+
+                                               Analysis Variable : weeks
+
+                                            N
+                                 delta    Obs     N    N Miss             Sum            Mean
+                          -------------------------------------------------------------------
+                                     0      9     9         0     520.0000000      57.7777778
+
+                                     1      9     9         0     526.0000000      58.4444444
+                          -------------------------------------------------------------------
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                                                   The Jenner System            13:30 Wednesday, December 16, 2026     3
+
+                                                 The LIFEREG Procedure
+                                                Model Information
+                                         Data Set                  WORK.IUD
+                                         Dependent Variable        Log(weeks)
+                                         Censoring Variable        delta
+                                         Censoring Value(s)        0
+                                         Number of Observations    18
+                                         Noncensored Values        9
+                                         Right Censored Values     9
+                                         Left Censored Values      0
+                                         Interval Censored Values  0
+                                         Number of Parameters      1
+                                         Name of Distribution      Exponential
+                                         Log Likelihood            -17.39263135
+
+                                         Number of Observations Read         18
+                                         Number of Observations Used         18
+
+                                               Fit Statistics
+                                         -2 Log Likelihood               34.785
+                                         AIC (smaller is better)         36.785
+                                         AICC (smaller is better)        37.035
+                                         BIC (smaller is better)         37.676
+
+                                         Fit Statistics (Unlogged Response)
+                                   -2 Log Likelihood                          103.599
+                                   Exponential AIC (smaller is better)        105.599
+                                   Exponential AICC (smaller is better)       105.849
+                                   Exponential BIC (smaller is better)        106.489
+
+                                                  Algorithm converged.
+
+                       Analysis of Maximum Likelihood Parameter Estimates
+                 Parameter      DF  Estimate  Std Error  95% Confidence Limits  Chi-Square  Pr > ChiSq
+                 -------------  --  --------  ---------  ---------------------  ----------  ----------
+                 Intercept       1    4.7555     0.3333     4.1022     5.4088    203.5334      <.0001
+                 Scale           0    1.0000     0.0000     1.0000     1.0000
+                 Weibull Shape   0    1.0000     0.0000     1.0000     1.0000
+
+                                                Lagrange Multiplier Statistics
+                                          Parameter  Chi-Square  Pr > ChiSq
+                                          Scale         15.1101      0.0001
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                                                   The Jenner System            13:30 Wednesday, December 16, 2026     4
+
+                                                 The LIFEREG Procedure
+                                                Model Information
+                                         Data Set                  WORK.IUD
+                                         Dependent Variable        Log(weeks)
+                                         Censoring Variable        delta
+                                         Censoring Value(s)        0
+                                         Number of Observations    18
+                                         Noncensored Values        9
+                                         Right Censored Values     9
+                                         Left Censored Values      0
+                                         Interval Censored Values  0
+                                         Number of Parameters      2
+                                         Name of Distribution      Weibull
+                                         Log Likelihood            -15.94541467
+
+                                         Number of Observations Read         18
+                                         Number of Observations Used         18
+
+                                               Fit Statistics
+                                         -2 Log Likelihood               31.891
+                                         AIC (smaller is better)         35.891
+                                         AICC (smaller is better)        36.691
+                                         BIC (smaller is better)         37.672
+
+                                           Fit Statistics (Unlogged Response)
+                                     -2 Log Likelihood                      100.705
+                                     Weibull AIC (smaller is better)        104.705
+                                     Weibull AICC (smaller is better)       105.505
+                                     Weibull BIC (smaller is better)        106.485
+
+                                                  Algorithm converged.
+
+                       Analysis of Maximum Likelihood Parameter Estimates
+                 Parameter      DF  Estimate  Std Error  95% Confidence Limits  Chi-Square  Pr > ChiSq
+                 -------------  --  --------  ---------  ---------------------  ----------  ----------
+                 Intercept       1    4.5915     0.2044     4.1910     4.9921    504.7397      <.0001
+                 Scale           1    0.5965     0.1638     0.3482     1.0218
+                 Weibull Shape   1    1.6764     0.4604     0.9786     2.8717
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                                                   The Jenner System            13:30 Wednesday, December 16, 2026     5
+
+                             Obs    weeks    Survival    Estimate            LLS       logt
+
+                               1       0      1.00000    KM               .          .
+                               2      10      0.94444    KM             -2.86193    2.30259
+                               3      13      0.94444    KM             -2.86193    2.56495
+                               4      18      0.94444    KM             -2.86193    2.89037
+                               5      19      0.88148    KM             -2.07027    2.94444
+                               6      23      0.88148    KM             -2.07027    3.13549
+                               7      30      0.81368    KM             -1.57894    3.40120
+                               8      36      0.74587    KM             -1.22688    3.58352
+                               9      38      0.74587    KM             -1.22688    3.63759
+                              10      54      0.74587    KM             -1.22688    3.98898
+                              11      56      0.74587    KM             -1.22688    4.02535
+                              12      59      0.65264    KM             -0.85159    4.07754
+                              13      75      0.55940    KM             -0.54320    4.31749
+                              14      93      0.46617    KM             -0.27022    4.53260
+                              15      97      0.37293    KM             -0.01374    4.57471
+                              16     104      0.37293    KM             -0.01374    4.64439
+                              17     107      0.24862    KM              0.33061    4.67283
+                              18       1      0.99144    Exponential    -4.75599    0.00000
+                              19       2      0.98295    Exponential    -4.06285    0.69315
+                              20       3      0.97453    Exponential    -3.65738    1.09861
+                              21       4      0.96618    Exponential    -3.36970    1.38629
+                              22       5      0.95791    Exponential    -3.14656    1.60944
+                              23       6      0.94971    Exponential    -2.96423    1.79176
+                              24       7      0.94158    Exponential    -2.81008    1.94591
+                              25       8      0.93351    Exponential    -2.67655    2.07944
+                              26       9      0.92552    Exponential    -2.55877    2.19722
+                              27      10      0.91759    Exponential    -2.45341    2.30259
+                              28      11      0.90974    Exponential    -2.35810    2.39790
+                              29      12      0.90195    Exponential    -2.27109    2.48491
+                              30      13      0.89422    Exponential    -2.19104    2.56495
+                              31      14      0.88657    Exponential    -2.11694    2.63906
+                              32      15      0.87897    Exponential    -2.04794    2.70805
+                              33      16      0.87145    Exponential    -1.98340    2.77259
+                              34      17      0.86398    Exponential    -1.92278    2.83321
+                              35      18      0.85659    Exponential    -1.86562    2.89037
+                              36      19      0.84925    Exponential    -1.81155    2.94444
+                              37      20      0.84198    Exponential    -1.76026    2.99573
+                              38      21      0.83477    Exponential    -1.71147    3.04452
+                              39      22      0.82762    Exponential    -1.66495    3.09104
+                              40      23      0.82053    Exponential    -1.62050    3.13549
+                              41      24      0.81351    Exponential    -1.57794    3.17805
+                              42      25      0.80654    Exponential    -1.53712    3.21888
+                              43      26      0.79963    Exponential    -1.49790    3.25810
+                              44      27      0.79279    Exponential    -1.46016    3.29584
+                              45      28      0.78600    Exponential    -1.42379    3.33220
+                              46      29      0.77927    Exponential    -1.38870    3.36730
+                              47      30      0.77260    Exponential    -1.35480    3.40120
+                              48      31      0.76598    Exponential    -1.32201    3.43399
+                              49      32      0.75942    Exponential    -1.29026    3.46574
+                              50      33      0.75292    Exponential    -1.25949    3.49651
+                              51      34      0.74647    Exponential    -1.22963    3.52636
+                              52      35      0.74008    Exponential    -1.20065    3.55535
+                              53      36      0.73374    Exponential    -1.17247    3.58352
+                              54      37      0.72746    Exponential    -1.14508    3.61092
+                              55      38      0.72123    Exponential    -1.11841    3.63759
+                              56      39      0.71505    Exponential    -1.09243    3.66356
+                              57      40      0.70893    Exponential    -1.06711    3.68888
+                              58      41      0.70286    Exponential    -1.04242    3.71357
+                              59      42      0.69684    Exponential    -1.01832    3.73767
+                              60      43      0.69087    Exponential    -0.99479    3.76120
+                              61      44      0.68496    Exponential    -0.97180    3.78419
+                              62      45      0.67909    Exponential    -0.94933    3.80666
+                              63      46      0.67328    Exponential    -0.92735    3.82864
+                              64      47      0.66751    Exponential    -0.90585    3.85015
+                              65      48      0.66179    Exponential    -0.88479    3.87120
+                              66      49      0.65613    Exponential    -0.86417    3.89182
+                              67      50      0.65051    Exponential    -0.84397    3.91202
+                              68      51      0.64494    Exponential    -0.82417    3.93183
+                              69      52      0.63942    Exponential    -0.80475    3.95124
+                              70      53      0.63394    Exponential    -0.78570    3.97029
+                              71      54      0.62851    Exponential    -0.76701    3.98898
+                              72      55      0.62313    Exponential    -0.74866    4.00733
+                              73      56      0.61779    Exponential    -0.73064    4.02535
+                              74      57      0.61250    Exponential    -0.71294    4.04305
+                              75      58      0.60726    Exponential    -0.69555    4.06044
+                              76      59      0.60206    Exponential    -0.67846    4.07754
+                              77      60      0.59690    Exponential    -0.66165    4.09434
+                              78      61      0.59179    Exponential    -0.64512    4.11087
+                              79      62      0.58672    Exponential    -0.62886    4.12713
+                              80      63      0.58170    Exponential    -0.61286    4.14313
+                              81      64      0.57672    Exponential    -0.59711    4.15888
+                              82      65      0.57178    Exponential    -0.58161    4.17439
+                              83      66      0.56688    Exponential    -0.56634    4.18965
+                              84      67      0.56203    Exponential    -0.55130    4.20469
+                              85      68      0.55722    Exponential    -0.53649    4.21951
+                              86      69      0.55245    Exponential    -0.52189    4.23411
+                              87      70      0.54772    Exponential    -0.50750    4.24850
+                              88      71      0.54302    Exponential    -0.49331    4.26268
+                              89      72      0.53837    Exponential    -0.47933    4.27667
+                              90      73      0.53376    Exponential    -0.46553    4.29046
+                              91      74      0.52919    Exponential    -0.45193    4.30407
+                              92      75      0.52466    Exponential    -0.43850    4.31749
+                              93      76      0.52017    Exponential    -0.42526    4.33073
+                              94      77      0.51572    Exponential    -0.41219    4.34381
+                              95      78      0.51130    Exponential    -0.39928    4.35671
+                              96      79      0.50692    Exponential    -0.38655    4.36945
+                              97      80      0.50258    Exponential    -0.37397    4.38203
+                              98      81      0.49828    Exponential    -0.36154    4.39445
+                              99      82      0.49401    Exponential    -0.34927    4.40672
+                             100      83      0.48978    Exponential    -0.33715    4.41884
+

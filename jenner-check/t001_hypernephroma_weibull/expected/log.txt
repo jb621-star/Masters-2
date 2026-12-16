@@ -1,0 +1,199 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /****************************************************************************************
+4          Data example from Collett - Table 3.6
+5
+6          Survival times for 36 patients with a malignant tumor in the kidney (hypernephroma).
+7          Patients were all treated with a combination of chemotherapy and immunotherapy.
+8          Surgical removal of the kidney (nephrectomy) was performed on some patients.
+9          Age at time of diagnosis was also recorded.
+10
+11         months: months from diagnosis to death or end of follow up
+12         death: 1 = death
+13                0 = end of follow-up
+14         agegp: age (grouped) at time of diagnosis
+15         surg:  1 = nephrectomy (kidney removed)
+16                0 = no nephrectomy
+17         ****************************************************************************************/
+18
+19         options formdlim='-' ps=120;
+NOTE: Option FORMDLIM changed to -.
+NOTE: Option PS changed to 120.
+20
+21         /***************************************************************************************
+22         Input data
+23         ****************************************************************************************/
+24         proc format;
+25            value agefmt
+26              1 = "<60"
+27              2 = "60-70"
+28              3 = ">70"
+29         ;
+30            value yesno
+31              0 = "No"
+32              1 = "Yes"
+33         ;
+34         run;
+NOTE: Format AGEFMT has been output.
+NOTE: Format YESNO has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+35
+36         data neph;
+37            input months death agegp surg;
+38            format agegp agefmt. death yesno. surg yesno.;
+39            label months = "Months from diagnosis to death or last follow-up"
+40                  death = "Death"
+41                  agegp = "Age at diagnosis (years)"
+42                  surg = "Nephrectomy performed"
+43         ;
+44            datalines;
+81         ;
+82         run;
+
+NOTE: The data set WORK.NEPH has 36 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+83
+84         /*
+85         proc print data=neph;
+86            by surg agegp;
+87            run;
+88         */
+89         title 'Number of patients by age group and surgery';
+90         proc freq data=neph;
+91            tables surg * agegp / nopercent norow nocol;
+92         run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+93         title;
+94
+95         /***************************************************************************************
+96         KM curve and cumulative hazard plot
+97         ****************************************************************************************/
+98         ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+99         PROC LIFETEST DATA=neph METHOD=KM PLOTS=(S(atrisk) logsurv loglogs ) notable;
+100          STRATA surg;
+101          TIME months*death(0);
+102          ODS OUTPUT SurvivalPlot=S_KM;
+103        RUN;
+NOTE: PROCEDURE LIFETEST used (Total process time):
+      real time           0.42 seconds
+      cpu time            0.40 seconds
+      
+
+104        ods graphics off;
+NOTE: ODS Graphics is OFF.
+105
+106
+107        /***************************************************************************************
+108        Fit exponential model
+109        ****************************************************************************************/
+110        proc means data=neph n sum;
+111           class surg;
+112           var death months;
+113           run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+114
+115        PROC LIFEREG DATA=neph ;
+116          MODEL months*death(0)= surg / DISTRIBUTION=exponential ;
+117        RUN;
+NOTE: PROCEDURE LIFEREG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+118
+119
+120        /***************************************************************************************
+121        Fit Weibull model
+122        ****************************************************************************************/
+123        title 'Weibull model with covariate for surgery';
+124        PROC LIFEREG DATA=neph ;
+125          MODEL months*death(0)= surg / DISTRIBUTION=Weibull ;
+126        RUN;
+NOTE: PROCEDURE LIFEREG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+127
+128
+129        /***************************************************************************************
+130        Fit Weibull model with additional covariates
+131        ****************************************************************************************/
+132        title 'Weibull model with covariates for surgery and age';
+133        PROC LIFEREG DATA=neph ;
+134          class agegp;
+135          MODEL months*death(0)= surg agegp / DISTRIBUTION=Weibull ;
+136        RUN;
+NOTE: PROCEDURE LIFEREG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+137
+138        title 'Weibull model with covariates for surgery, age, and their interaction';
+139        PROC LIFEREG DATA=neph ;
+140          class agegp;
+141          MODEL months*death(0)= surg|agegp / DISTRIBUTION=Weibull ;
+142        RUN;
+NOTE: PROCEDURE LIFEREG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+143
+144
+145        ** manually compute the likelihood ratio test results;
+146        title 'Calculate likelihood ratio test statistics for comparing nested models';
+147        data test;
+148           length comp $25.;
+149           input comp $ base new pb pn;
+150           lrchi = base - new;
+151           diffp = pn - pb;
+152           pval = 1 - cdf('CHISQUARE', lrchi, diffp);
+153           label comp = 'Comparison'
+154                 base = '-2 Log L for base model'
+155                 new = '-2 Log L for new model'
+156                 pb = 'Number of parameters for base model'
+157                 pn = 'Number of parameters for new model'
+158                 lrchi = 'Chi-squared test statistic'
+159                 diffp = 'Degrees of freedom'
+160                 pval = 'P-value';
+161           format pval pvalue6.3;
+162           datalines;
+165        ;
+166        run;
+
+NOTE: The data set WORK.TEST has 2 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+167
+168        proc print data=test;
+169        run;
+
+NOTE: There were 2 observations read from the data set WORK.TEST.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

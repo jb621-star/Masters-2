@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-16T13:31:25.180914Z",
+  "_captured_run_id": "r_3fe2e949b8cb47029c5bf3974f2cd5ac",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.IUD has 18 observations and 2 variables.",
+    "NOTE: The data set WORK.EXP has 110 observations and 3 variables.",
+    "NOTE: The data set WORK.WEIB has 110 observations and 3 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
